@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Happened?! - Women Safety App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4B0082;
+      --accent: #6C63FF;
+      --danger: #FF4B5C;
+      --bg-light: #F9F9FB;
+      --card-bg: #fff;
+      --text-dark: #222;
+      --text-light: #666;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card-bg);
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      padding: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .screen {
+      flex: 1;
+      display: none;
+      padding: 12px 15px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .screen.active { display: block; }
+
+    .option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-bg);
+      margin: 12px 0;
+      padding: 15px;
+      border-radius: 14px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.07);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .option:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+    }
+
+    .option-icon {
+      background: var(--accent);
+      color: #fff;
+      font-size: 22px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      margin-right: 15px;
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .arrow {
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+
+    h2 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    p, li {
+      font-size: 14px;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    ul { padding-left: 18px; margin-top: 10px; }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      background: #fff;
+      padding: 12px 0;
+      border-radius: 0 0 25px 25px;
+      box-shadow: 0 -3px 8px rgba(0,0,0,0.06);
+    }
+
+    .nav-item {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      color: #999;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .nav-item span {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .screen::-webkit-scrollbar {
+      width: 6px;
+    }
+    .screen::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* Video card */
+    .video-card {
+      margin: 20px 0;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .video-card iframe {
+      border: none;
+      width: 100%;
+      height: 200px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>What Happened?!</header>
+
+    <!-- Home Screen -->
+    <div class="screen active" id="screen-home">
+      <div class="option" data-target="harassment"><div class="option-icon">🚨</div><div class="option-text">Harassment</div><div class="arrow">➔</div></div>
+      <div class="option" data-target="stalking"><div class="option-icon">👣</div><div class="option-text">Following / Stalking</div><div class="arrow">➔</div></div>
+      <div class="option" data-target="lost"><div class="option-icon">🗺️</div><div class="option-text">Lost / Stranded</div><div class="arrow">➔</div></div>
+      <div class="option" data-target="medical"><div class="option-icon">🩺</div><div class="option-text">Medical Emergency</div><div class="arrow">➔</div></div>
+      <div class="option" data-target="domestic"><div class="option-icon">🏠</div><div class="option-text">Domestic Violence</div><div class="arrow">➔</div></div>
+      <div class="option" data-target="accident"><div class="option-icon">🚗</div><div class="option-text">Accident / Injury</div><div class="arrow">➔</div></div>
+      <div class="option" data-target="theft"><div class="option-icon">💰</div><div class="option-text">Theft / Robbery</div><div class="arrow">➔</div></div>
+      <div class="option" data-target="transport"><div class="option-icon">🚕</div><div class="option-text">Transport Issue</div><div class="arrow">➔</div></div>
+      <div class="option" data-target="unsafe"><div class="option-icon">⚠️</div><div class="option-text">Unsafe Location</div><div class="arrow">➔</div></div>
+    </div>
+
+    <!-- Detail Screens with Video -->
+    <div class="screen" id="screen-harassment">
+      <span class="back-btn" data-back>← Back</span>
+      <h2>🚨 Harassment</h2>
+      <p>Please report harassment immediately. Seek safe surroundings and contact authorities.</p>
+      <ul>
+        <li>Move to a public place.</li>
+        <li>Tell someone nearby.</li>
+        <li>Record details: time, place, person(s).</li>
+        <li>Contact local police immediately.</li>
+        <li>Keep evidence (screenshots, photos).</li>
+      </ul>
+      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=fbZc3-BaSkA', '_blank')">
+        <img src="https://img.youtube.com/vi/fbZc3-BaSkA/0.jpg" alt="Harassment Video">
+        <div class="card-content">
+          <h3>Harassment Safety Tips</h3>
+          <p>Click to watch on YouTube</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-stalking">
+      <span class="back-btn" data-back>← Back</span>
+      <h2>👣 Following / Stalking</h2>
+      <p>Move to a safe place and alert authorities. Share your location with trusted contacts.</p>
+      <ul>
+        <li>Do not go home. Move to a public place and stay around people.</li>
+        <li>Call someone you trust and let them know your location.</li>
+        <li>Document the vehicle or person's details and take photos if safe.</li>
+        <li>Change routes and do not stop in isolated places.</li>
+        <li>Report to police and share any evidence with them.</li>
+      </ul>
+      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=0MpWUKQZ46Q', '_blank')">
+  <img src="https://img.youtube.com/vi/0MpWUKQZ46Q/0.jpg" alt="Stalking Safety Tips">
+        <div class="card-content">
+          <h3>Safety Tips for Stalking Victims</h3>
+          <p>Click to watch on YouTube</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-lost">
+      <span class="back-btn" data-back>← Back</span>
+      <h2>🗺️ Lost / Stranded</h2>
+      <p>Contact nearby help or emergency services. Share your location.</p>
+      <ul>
+        <li>Stay where you are if it feels safer and call someone you trust.</li>
+        <li>Use trusted transport options or contact official help desks.</li>
+        <li>Share your live location with a trusted contact.</li>
+        <li>Keep your phone charged and conserve battery if needed.</li>
+      </ul>
+      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=8FCbQMQvB1Q', '_blank')">
+  <img src="https://img.youtube.com/vi/8FCbQMQvB1Q/0.jpg" alt="Lost in the Forest">
+        <div class="card-content">
+          <h3>How to Survive Being Lost in the Forest</h3>
+          <p>Click to watch on YouTube</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-medical">
+      <span class="back-btn" data-back>← Back</span>
+      <h2>🩺 Medical Emergency</h2>
+      <p>Call medical services immediately. Stay calm and provide necessary details.</p>
+      <ul>
+        <li>Call local emergency medical services immediately.</li>
+        <li>Start first aid if trained and it is safe to do so.</li>
+        <li>Move the person only if they are in immediate danger.</li>
+        <li>Keep vital details ready: age, condition, medications, allergies.</li>
+      </ul>
+      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=97h5xSGSMko', '_blank')">
+  <img src="https://img.youtube.com/vi/97h5xSGSMko/0.jpg" alt="Medical Emergency Steps">
+        <div class="card-content">
+          <h3>Injury at Work? Critical Post-Accident Steps</h3>
+          <p>Click to watch on YouTube</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-domestic">
+      <span class="back-btn" data-back>← Back</span>
+      <h2>🏠 Domestic Violence</h2>
+      <p>Find a safe place and contact local authorities or helplines immediately.</p>
+      <ul>
+        <li>If you can safely leave, go to a safe place or trusted neighbor.</li>
+        <li>Call local emergency services or a domestic violence helpline.</li>
+        <li>Document incidents when safe. Store evidence outside the home if possible.</li>
+        <li>Plan a safe exit strategy in advance and keep important documents ready.</li>
+      </ul>
+      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=j5je4LFWBvo', '_blank')">
+  <img src="https://img.youtube.com/vi/j5je4LFWBvo/0.jpg" alt="Domestic Violence Safety Planning">
+        <div class="card-content">
+          <h3>Domestic Violence Safety Planning</h3>
+          <p>Click to watch on YouTube</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-accident">
+      <span class="back-btn" data-back>← Back</span>
+      <h2>🚗 Accident / Injury</h2>
+      <p>Please call emergency services immediately and provide location details.</p>
+      <ul>
+        <li>Call emergency services right away and follow dispatcher instructions.</li>
+        <li>Do not move seriously injured people unless there is immediate danger.</li>
+        <li>Use basic first aid: stop bleeding, keep person warm, monitor breathing.</li>
+        <li>Gather witness names and vehicle details, if applicable.</li>
+      </ul>
+      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=dBf6BTX1bmM', '_blank')">
+  <img src="https://img.youtube.com/vi/dBf6BTX1bmM/0.jpg" alt="Accident Safety Tips">
+        <div class="card-content">
+          <h3>Preventing Accidents & Injuries</h3>
+          <p>Click to watch on YouTube</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-theft">
+      <span class="back-btn" data-back>← Back</span>
+      <h2>💰 Theft / Robbery</h2>
+      <p>Ensure your safety first. Contact local authorities and report the incident.</p>
+      <ul>
+        <li>If threatened, prioritize your safety and hand over valuables.</li>
+        <li>Move to a safe place and call the police as soon as you can.</li>
+        <li>Note details: descriptions, direction they left, vehicle details.</li>
+        <li>Block cards and report identity theft if personal documents were taken.</li>
+      </ul>
+      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=SfMr4ow7jPI', '_blank')">
+  <img src="https://img.youtube.com/vi/SfMr4ow7jPI/0.jpg" alt="Theft Prevention Tips">
+        <div class="card-content">
+          <h3>Follow These Tips to Avoid Being Robbed</h3>
+          <p>Click to watch on YouTube</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-transport">
+      <span class="back-btn" data-back>← Back</span>
+      <h2>🚕 Transport Issue</h2>
+      <p>Move to a safe location and report unsafe cab or auto services.</p>
+      <ul>
+        <li>Tell the driver you feel uncomfortable and ask to stop in a safe, public place.</li>
+        <li>Share live location with a trusted contact and send them the vehicle details.</li>
+        <li>Use the ride app to contact support and get the driver's details from the app.</li>
+        <li>If you feel threatened, call emergency services immediately.</li>
+      </ul>
+      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=3c2IRKJ74HQ', '_blank')">
+        <img src="https://img.youtube.com/vi/3c2IRKJ74HQ/0.jpg" alt="Public Transport Safety Tips">
+        <div class="card-content">
+          <h3>Transport Issue Tips</h3>
+          <p>Click to watch on YouTube</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-unsafe">
+      <span class="back-btn" data-back>← Back</span>
+      <h2>⚠️ Unsafe Location</h2>
+      <p>Move to a secure area and contact emergency services if needed.</p>
+      <ul>
+        <li>Leave the area and move toward a well-lit, populated place.</li>
+        <li>Tell someone your location and estimated route.</li>
+        <li>Avoid shortcuts through empty alleys or isolated paths.</li>
+        <li>Report the location to local authorities or security teams.</li>
+      </ul>
+      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=ODOB-tLHFkw', '_blank')"">
+        <img src="https://img.youtube.com/vi/ODOB-tLHFkw/0.jpg" alt="Harassment Video">
+        <div class="card-content">
+          <h3>How To Stay Safe In Dangerous Places</h3>
+          <p>Click to watch on YouTube</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <div class="nav-item active" data-tab="home"><span>🏠</span><a href="HomePage.html">Home</a></div>
+      <div class="nav-item" data-tab="contacts"><span>📞</span><a href="contact.html">Contacts</a></div>
+      <a class="nav-item" href="fakecall.html"><span>📲</span> Call</a>
+      <div class="nav-item" data-tab="what-happened"><span>⚠️</span><a href="happen2.html">What Happened</a></div>
+      <div class="nav-item" data-tab="safety-location"><span>📍</span><a href="safety2.html">Safety Location</a></div>
+    </div>
+  </div>
+
+  <script>
+    // Option click navigation
+    document.querySelectorAll('.option').forEach(option => {
+      option.addEventListener('click', () => {
+        const target = option.dataset.target;
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(`screen-${target}`).classList.add('active');
+      });
+    });
+
+    // Back button
+    document.querySelectorAll('[data-back]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('screen-home').classList.add('active');
+      });
+    });
+
+    // Bottom nav
+    document.querySelectorAll('.nav-item').forEach(nav => {
+      nav.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        nav.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

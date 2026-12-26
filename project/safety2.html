@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety Locations</title>
+  <style>
+    body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #F9F9FB;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card-bg);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100vh; /* full viewport height */
+  }
+
+header {
+  text-align: center;
+  padding: 15px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #4B0082, #6C63FF);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  flex-shrink: 0; /* prevent shrinking */
+}
+
+
+.options, .list {
+  flex: 1;
+  padding: 10px 20px;
+  overflow-y: auto; /* scrollable content */
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  padding: 10px 0;
+  border-top: 1px solid #ddd;
+  flex-shrink: 0; /* prevent shrinking */
+}
+
+/* Scrollbar styling */
+.options::-webkit-scrollbar,
+.list::-webkit-scrollbar {
+  width: 6px;
+}
+.options::-webkit-scrollbar-thumb,
+.list::-webkit-scrollbar-thumb {
+  background: #6C63FF;
+  border-radius: 3px;
+}
+
+
+    .option, .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      margin: 12px 0;
+      padding: 15px;
+      border-radius: 14px;
+      box-shadow: 0px 3px 6px rgba(0,0,0,0.07);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .option:hover {
+      transform: translateY(-2px);
+      box-shadow: 0px 5px 10px rgba(0,0,0,0.12);
+    }
+
+    .option:active, .list-item:active {
+      transform: scale(0.97);
+    }
+
+    .option-icon {
+      background: #6C63FF;
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      margin-right: 15px;
+      min-width: 45px;
+      text-align: center;
+    }
+
+    .option-text, .list-text {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .arrow {
+      font-size: 18px;
+      color: #888;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      background: #fff;
+      padding: 10px 0;
+      border-top: 1px solid #ddd;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0px -2px 8px rgba(0,0,0,0.08);
+    }
+
+    .nav-item {
+      text-align: center;
+      flex: 1;
+      font-size: 13px;
+      color: #999;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .nav-item.active {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    .nav-item span {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .back-btn {
+      font-size: 14px;
+      color: #4B0082 ;
+      cursor: pointer;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .map-btn {
+  background: #6C63FF;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.map-btn:hover {
+  background: #4B0082;
+}
+
+  </style> 
+
+</head>
+<body>
+  <div class="container">
+    <header>Safety Locations</header>
+
+    <!-- Options Page -->
+    <div class="options" id="optionsPage">
+      <div class="option" onclick="showList('police')">
+        <div class="option-icon">👮</div>
+        <div class="option-text">Nearest Police Station</div>
+        <div class="arrow">➔</div>
+      </div>
+
+      <div class="option" onclick="showList('hospital')">
+        <div class="option-icon">🏥</div>
+        <div class="option-text">Nearest Hospital / Clinic</div>
+        <div class="arrow">➔</div>
+      </div>
+
+      <div class="option" onclick="showList('pharmacy')">
+        <div class="option-icon">💊</div>
+        <div class="option-text">24x7 Pharmacy</div>
+        <div class="arrow">➔</div>
+      </div>
+	
+	 <div class="option" onclick="showList('womens_help')">
+  <div class="option-icon">🆘</div>
+  <div class="option-text">Women’s Help Centers</div>
+  <div class="arrow">➔</div>
+</div>
+
+<div class="option" onclick="showList('transport')">
+  <div class="option-icon">🚉</div>
+  <div class="option-text">Transport Hubs</div>
+  <div class="arrow">➔</div>
+</div>
+
+<div class="option" onclick="showList('hostel')">
+  <div class="option-icon">🏠</div>
+  <div class="option-text">Girl’s Hostel</div>
+  <div class="arrow">➔</div>
+</div>
+
+<div class="option" onclick="showList('ride')">
+  <div class="option-icon">🚖</div>
+  <div class="option-text">Ride-hailing Pickup Points</div>
+  <div class="arrow">➔</div>
+</div>
+ </div>
+
+    <!-- List Page -->
+    <div class="list" id="listPage" style="display:none;">
+      <div class="back-btn" onclick="goBack()">← Back</div>
+      <div id="listContent"></div>
+    </div>
+
+   <div class="bottom-nav">
+        <div class="nav-item active" data-tab="home"><span>🏠</span><a href="HomePage.html">Home</a></div>
+        <div class="nav-item" data-tab="contacts"><span>📞</span><a href="contact.html">Contacts</a></div>
+        <a class="nav-item" href="fakecall.html"><span>📲</span> Call</a>
+        <div class="nav-item" data-tab="what-happened"><span>⚠️</span><a href="happen2.html">What Happened</a></div>
+        <div class="nav-item" data-tab="safety-location"><span>📍</span><a href="safety2.html">Safety Location</a></div>
+      </div>
+  </div>
+
+  <script>
+  function showList(type) {
+    document.getElementById('optionsPage').style.display = 'none';
+    document.getElementById('listPage').style.display = 'block';
+
+    let content = "";
+
+    if (type === "police") {
+      content = `
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Sangli City Police Station</strong><br>
+            📞 0233 237 3033<br>
+            📍 VH67+5X6, NH166, Ganapati Peth, Sangli, Sangli Miraj Kupwad, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://share.google/H2QP1uVH2C5rzw8z7" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Vishrambag Police Station</strong><br>
+            📞 0233 2670033<br>
+            📍 RHXW+J6X oppo. ganesh nashta center, chowk, Vishrambag, Sangli, Sangli Miraj Kupwad, Maharashtra 416415
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/Hi6wHoTqj733sBbX8" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Sanjaynagar Police Station</strong><br>
+            📞 0233 231 3456<br>
+            📍 Play Ground, Near ITI College, Chintamani Nagar, Sangli, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://share.google/Fm11WaxQUXahhsAWg" target="_blank">Go to Map</a>
+        </div>
+      `;
+    } else if (type === "hospital") {
+      content = `
+        <div class="list-item">
+          <div class="list-text">
+            <strong>CITY Superspeciality Hospital</strong><br>
+            📞  090296 61014<br>
+            📍 RHXH+4RR, Gulmohar Colony, Nishant Colony, Sangli, Sangli Miraj Kupwad, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://www.google.com/search?rlz=1C1RXQR_enIN1032IN1032&sca_esv=3cba3ff7c6207a53&cs=1&output=search&tbm=lcl&kgmid=%2Fg%2F11c2pn1ddq&q=CITY%20SUPERSPECIALITY%20HOSPITAL-DR%20WASIM%20MUJAWAR%20NEURO%2FDR%20SAIMA%20OBSTETRICIAN%26GYNECOLOGIST&shndl=30&shem=lcuae%2Cuaasie&source=sh%2Fx%2Floc%2Funi%2Fm1%2F1&kgs=18ee204fd1be697b" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Mehta Multi-speciality Hospital</strong><br>
+            📞  099606 17241<br>
+            📍 66, Sangli College Rd, North Shivaji Nagar, Gokul Nagar, Sangli, Sangli Miraj Kupwad, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://share.google/OPDgdDEGphRKrTK7J" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>District Civil Hospital</strong><br>
+            📞  0233 237 4452<br>
+            📍 VH3F+2WC, South Shivaji Nagar, Nishant Colony, Sangli, Sangli Miraj Kupwad, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://share.google/vRLSRVUOFin4t7UFJ" target="_blank">Go to Map</a>
+        </div>
+      `;
+    } else if (type === "pharmacy") {
+      content = `
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Wellness Forever Pharmacy</strong><br>
+            📞  086553 09238<br>
+            📍 Ground Floor,BLD Vikratunda Heights Balasaheb Thakare Chowk, Station Rd, opp. SFC Mega Mall, Mouje, Khanbhag, Sangli, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://www.google.com/search?rlz=1C1RXQR_enIN1032IN1032&sca_esv=3cba3ff7c6207a53&cs=1&output=search&tbm=lcl&kgmid=%2Fg%2F11vdmx3_6z&q=Wellness%20Forever%20Pharmacy%20-%20Khanbhag%2C%20Sangli&shndl=30&shem=lcuae%2Cuaasie&source=sh%2Fx%2Floc%2Funi%2Fm1%2F1&kgs=99bf571fc3be0f5a" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Digamber Pharmacy</strong><br>
+            📞  094056 30051<br>
+            📍 Business Court,Shop No. Basement 4, Ram Mandir Rd, near Civil Chowk, Sangli, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://share.google/5FthpuMRBsnn1BfyP" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Devchandra Medico</strong><br>
+            📞  075880 88797<br>
+            📍 Devchandra Medico' Opp Sadanand Hotel, Market Yard, South Shivaji Nagar, Sangli, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://share.google/zMaOACzFB1UASTujS" target="_blank">Go to Map</a>
+        </div>
+      `;
+    } else if (type === "womens_help") {
+      content = `
+        <div class="list-item">
+          <div class="list-text">
+            <strong>C Rd Women’s Help Center</strong><br>
+           
+            📍 Vishrambag, Sangli Miraj Kupwad, Sangli, Maharashtra 416415
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/YcbPpMjMUuhjEhM37" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Abhalmaya Foundation</strong><br>
+            📞 08888424888<br>
+            📍 VH3Q+7WV, Khedkar Rd, Saraswati Nagar, Vishrambag, Sangli, Sangli Miraj Kupwad, Maharashtra 416415
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/uGxvCZL83MGoQACe8" target="_blank">Go to Map</a>
+        </div>
+      `;
+    } else if (type === "transport") {
+      content = `
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Rawal Transport</strong><br>
+            
+            📍 Vasant dada, 5th Ln, Market Yard, Vasant Colony, Sangli, Sangli Miraj Kupwad, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/GywzjsxqLia8dKgZ9" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Kapileshwar Transport</strong><br>
+            📞 08446705555<br>
+            📍 Kupwad, Kupwad MIDC Rd, Sangli, Maharashtra 416425
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/c26AYTzWNfedDupU6" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Kuber Transport</strong><br>
+            
+            📍 2, Vakhar Bhag, Sangli, Sangli Miraj Kupwad, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/NXoeh2TD6Mek38zQ9" target="_blank">Go to Map</a>
+        </div>
+      `;
+    } else if (type === "hostel") {
+      content = `
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Pritam Mahila Hostel</strong><br>
+            📞 09422691671<br>
+            📍 St Stand Rd, near udgaonkar hospital, near Zee Bazar, Khanbhag, Sangli, Sangli Miraj Kupwad, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/CPpiNSgECsHZ4BKN9" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Nagaratna Women’s Hostel</strong><br>
+            
+            📍 Sri Ram Nagar Wanlesswadi, Vishrambag, Sangli, Maharashtra 416414
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/tP63VwmwyXC4Uc4n6" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Nalanda Women’s Hostel</strong><br>
+            📞 09011229222<br>
+            📍 Chankyapuri, MSEB Rd, beside Sai Mandir, Chankyapuri Garden, Sangli, Sangli Miraj Kupwad, Maharashtra 416415
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/KBQhFTE1Dizvw5zz8" target="_blank">Go to Map</a>
+        </div>
+      `;
+    } else if (type === "ride") {
+      content = `
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Reliable Tours & Travels</strong><br>
+            📞 07841047720<br>
+            📍 Reliable Tours & Travels, V, Lane No. 4, near jaydeep Servicing Center, Savarkar Colony, Vishrambag, Sangli, Sangli Miraj Kupwad, Maharashtra 416415
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/sPhDMmH1VSeYff3C6" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>Aundhkar Tours & Travels</strong><br>
+            📞 07559295923<br>
+            📍 VHMH+GVW, Chavan Colony, Sangli, Sangli Miraj Kupwad, Maharashtra 416416
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/NJGjpXCdh6qxCUdK7" target="_blank">Go to Map</a>
+        </div>
+
+        <div class="list-item">
+          <div class="list-text">
+            <strong>VG Cabs</strong><br>
+            📞 09423742323<br>
+            📍 1, lane no 1, Shri complex, near dandekar hall, Savarkar Colony, Vishrambag, Sangli, Sangli Miraj Kupwad, Maharashtra 416415
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/22LvBPd3F6kdmEn1A">Go to Map</a>
+        </div>
+      `;
+    }
+
+    document.getElementById("listContent").innerHTML = content;
+  }
+
+  function goBack() {
+    document.getElementById('optionsPage').style.display = 'block';
+    document.getElementById('listPage').style.display = 'none';
+  }
+
+  document.querySelectorAll('.nav-item').forEach(nav => {
+    nav.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      nav.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

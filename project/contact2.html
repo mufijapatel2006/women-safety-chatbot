@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women Safety App</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin:0; padding:0;
+    display:flex; justify-content:center; align-items:center;
+    height:100vh; background: linear-gradient(to bottom, #ff5f6d, #ffc371);
+}
+.container {
+    width:360px; max-width:95%;
+    background:#fff; border-radius:20px;
+    padding:20px; display:flex; flex-direction:column;
+    align-items:center; box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+h1 { color:#ff4b5c; text-align:center; }
+video { width:100%; border-radius:15px; margin-bottom:10px; }
+button {
+    padding:10px 20px; margin:5px;
+    border:none; border-radius:10px; cursor:pointer;
+    background:#ff4b5c; color:#fff; font-weight:bold;
+}
+button:hover { background:#ff1f4b; }
+#status { margin-top:10px; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Women Safety App</h1>
+    <video id="video" autoplay muted></video>
+    <button id="recordBtn">Start Recording</button>
+    <button id="sendBtn" disabled>Send to Police & Family</button>
+    <div id="status"></div>
+</div>
+
+<script>
+let mediaRecorder;
+let recordedChunks = [];
+
+const videoElement = document.getElementById('video');
+const recordBtn = document.getElementById('recordBtn');
+const sendBtn = document.getElementById('sendBtn');
+const status = document.getElementById('status');
+
+// Access webcam
+navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+.then(stream => { videoElement.srcObject = stream; })
+.catch(err => { alert('Camera access denied: ' + err); });
+
+// Record video
+recordBtn.addEventListener('click', () => {
+    if(recordBtn.textContent === "Start Recording") {
+        recordedChunks = [];
+        mediaRecorder = new MediaRecorder(videoElement.srcObject);
+        mediaRecorder.ondataavailable = e => { if(e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+            status.textContent = "Recording stopped. Ready to send.";
+            sendBtn.disabled = false;
+        };
+        mediaRecorder.start();
+        recordBtn.textContent = "Stop Recording";
+        status.textContent = "Recording...";
+    } else {
+        mediaRecorder.stop();
+        recordBtn.textContent = "Start Recording";
+    }
+});
+
+// Send video
+sendBtn.addEventListener('click', () => {
+    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+    const formData = new FormData();
+    formData.append('video', blob, 'sos-video.webm');
+
+    fetch('https://your-backend-api.com/send-video', {
+        method: 'POST', body: formData
+    }).then(res => res.json())
+      .then(data => {
+        status.textContent = "Video sent successfully!";
+        sendBtn.disabled = true;
+    }).catch(err => { status.textContent = "Error sending video"; });
+});
+</script>
+
+</body>
+</html>

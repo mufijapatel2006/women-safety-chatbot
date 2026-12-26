@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Databases
+*.db
+
+# Instance folder
+instance/
+
+# VS Code settings (optional)
+.vscode/
+
+# Logs and temp files
+*.log
+*.tmp
+
+*.json
+womensafetybot-jxm9-99e087a3b981.json
+serviceACC.json
+contacts.json

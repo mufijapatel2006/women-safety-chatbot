@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake Google Dialer Call</title>
+<style>
+:root {
+  --primary: #4B0082;
+  --accent: #6C63FF;
+  --danger: #FF4B5C;
+  --bg: #f9f9f9;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  font-family: 'Roboto', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.phone-frame {
+  width: 400px;
+  max-width: 90%;
+  height: 700px;
+  background: #fff;
+  border-radius: 25px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app-header {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 14px 0;
+}
+
+#callScreen, #activeCall {
+  flex: 1;
+  display: none; /* hidden by default */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  text-align: center;
+  background: #fff;
+}
+
+#callerPhoto {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 20px 0;
+  object-fit: cover;
+  border: 3px solid #ccc;
+}
+
+#callerName {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+#callerNumber {
+  font-size: 20px;
+  margin-bottom: 50px;
+  color: #555;
+}
+
+.callButtons {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  padding: 0 50px;
+  position: absolute;
+  bottom: 80px;
+}
+
+.callButtons button {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#acceptBtn { background: #4CAF50; }
+#rejectBtn, #endBtn { background: #F44336; }
+
+#callStatus {
+  position: absolute;
+  top: 60px;
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  color: #555;
+}
+
+/* Active call buttons */
+#activeButtons {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  padding: 0 20px;
+  position: absolute;
+  bottom: 60px;
+}
+
+#activeButtons button {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  font-size: 18px;
+  color: #fff;
+  cursor: pointer;
+}
+
+#muteBtn { background: #6C63FF; }
+#speakerBtn { background: #FF9800; }
+#endBtn { background: #F44336; }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="app-header">📞 Fake Dialer</div>
+  
+  <!-- Incoming call screen -->
+  <div id="callScreen">
+    <div id="callStatus">Incoming call...</div>
+    <img id="callerPhoto" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Caller">
+    <div id="callerName">Mom</div>
+    <div id="callerNumber">+91 98765 43210</div>
+    
+    <div class="callButtons">
+      <button id="acceptBtn" onclick="acceptCall()">📞</button>
+      <button id="rejectBtn" onclick="rejectCall()">❌</button>
+    </div>
+  </div>
+
+  <!-- Active call screen -->
+  <div id="activeCall">
+    <div id="callStatus">Call in progress...</div>
+    <img id="callerPhoto" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Caller">
+    <div id="callerName">Mom</div>
+    <div id="callerNumber">+91 98765 43210</div>
+    <div id="callTimer">00:00</div>
+
+    <div id="activeButtons">
+      <button id="muteBtn">🔇</button>
+      <button id="speakerBtn">🔊</button>
+      <button id="endBtn" onclick="endCall()">❌</button>
+    </div>
+  </div>
+</div>
+
+<audio id="sirenAudio" src="https://www.soundjay.com/transportation/sounds/car-siren-01.mp3" preload="auto"></audio>
+
+<script>
+const callScreen = document.getElementById('callScreen');
+const activeCall = document.getElementById('activeCall');
+const siren = document.getElementById('sirenAudio');
+const timerDisplay = document.getElementById('callTimer');
+let timerInterval, seconds = 0;
+
+// Incoming call starts
+window.onload = function() {
+  callScreen.style.display = 'flex';
+  siren.loop = true;
+  siren.play();
+};
+
+function acceptCall() {
+  siren.pause();
+  siren.currentTime = 0;
+  callScreen.style.display = 'none';
+  activeCall.style.display = 'flex';
+  startTimer();
+}
+
+function rejectCall() {
+  alert("Call rejected! You can escape.");
+  endCall();
+}
+
+function endCall() {
+  clearInterval(timerInterval);
+  activeCall.style.display = 'none';
+  callScreen.style.display = 'none';
+  siren.pause();
+  siren.currentTime = 0;
+}
+
+function startTimer() {
+  seconds = 0;
+  timerInterval = setInterval(() => {
+    seconds++;
+    let mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+    let secs = String(seconds % 60).padStart(2, '0');
+    timerDisplay.textContent = `${mins}:${secs}`;
+  }, 1000);
+}
+</script>
+
+</body>
+</html>

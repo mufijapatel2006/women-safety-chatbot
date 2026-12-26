@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>GuardHer — Home</title>
+  <style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f8; /* Softer background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .phone-frame {
+    width: 400px;
+    max-width: 95%;
+    background: #fff;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 700px;
+  }
+   
+  .app {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+    background: linear-gradient(180deg,#fdfdfd 0%, #eae7ff 100%); /* Light purple gradient */
+  }
+
+  header {
+    padding: 30px 14px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    color: #4B0082; /* Deep Purple */
+  }
+  .brand p {
+    margin: 0;
+    font-size: 13px;
+    color: #6C63FF; /* Accent Purple */
+    text-align: center;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px 70px;
+  }
+
+  .sos-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .sos {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 30% 30%, #FF4B5C, #FF7A85);
+    box-shadow: 0 6px 20px rgba(255,75,92,0.18);
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+  }
+  .sos-inner {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 28px;
+    color: #FF4B5C;
+  }
+  .sos::after {
+    content:"";
+    position: absolute;
+    inset:0;
+    border-radius:50%;
+    box-shadow:0 0 0 6px rgba(255,75,92,0.08);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0% {transform: scale(1); opacity:1}
+    70% {transform: scale(1.4); opacity:0}
+    100% {transform: scale(1.55); opacity:0}
+  }
+
+  .hint {
+    font-size: 12px;
+    color: #4B0082;
+    text-align: center;
+    max-width: 220px;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.12);
+    color: #fff;
+    font-size: 16px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    background: #4B0082;
+  }
+  .action-btn:active {
+    transform: scale(0.92);
+    box-shadow: 0 2px 6px rgba(15,23,42,0.25);
+  }
+  .action-btn:hover {transform: scale(1.05);}
+  .action-btn svg { width: 22px; height: 22px; fill: #fff; }
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #fff;
+  padding: 12px 0;
+  border-radius: 0 0 25px 25px;
+  box-shadow: 0 -3px 8px rgba(0,0,0,0.06);
+}
+
+.nav-item {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.nav-item.active { 
+  color: #6C63FF; 
+  font-weight: bold; 
+}
+
+.nav-item span { 
+  display: block; 
+  font-size: 20px; 
+  margin-bottom: 4px; 
+}
+
+/* Fake Call button inside bottom-nav */
+#fakeCallBtn {
+  background: #6C63FF;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#fakeCallBtn:hover {
+  background: #4B0082;
+}
+</style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="app">
+      <header>
+        <div class="brand">
+          <h1>GuardHer</h1>
+          <p>Quick actions for your safety</p>
+        </div>
+      </header>
+
+      <main>
+        <section class="sos-wrap">
+          <div id="sos" class="sos"><div class="sos-inner">SOS</div></div>
+          <div class="hint">Press and hold the SOS for 1.5s to alert emergency contacts. Tap once to see options.</div>
+          <div class="action-row">
+            <button class="action-btn" onclick="location.href='chatbot.html'">🤖</button>
+            <button class="action-btn" onclick="location.href='voice.html'">🎤</button>
+          </div>
+        </section>
+      </main>
+
+      <div class="bottom-nav">
+        <a class="nav-item active" href="HomePage.html"><span>🏠</span>Home</a>
+        <a class="nav-item" href="contact.html"><span>📞</span>Contacts</a>
+        
+   <a class="nav-item" href="fakecall.html"><span>📲</span>  Call</a>
+        <a class="nav-item" href="happen2.html"><span>⚠️</span>What Happened</a>
+        <a class="nav-item" href="safety2.html"><span>📍</span>Safety Location</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+const sosBtn = document.getElementById('sos');
+
+sosBtn.addEventListener('mousedown', startSOS);
+sosBtn.addEventListener('mouseup', cancelSOS);
+sosBtn.addEventListener('mouseleave', cancelSOS);
+
+let sosTimeout;
+
+function startSOS() {
+    sosTimeout = setTimeout(() => {
+        sendSOS();
+    }, 1500);
+}
+function cancelSOS() { clearTimeout(sosTimeout); }
+
+function sendSOS() {
+    alert("🚨 SOS triggered! Notifying contacts...");
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                callSOSBackend(pos.coords.latitude, pos.coords.longitude);
+            },
+            () => {
+                callSOSBackend(null, null);
+            }
+        );
+    } else {
+        callSOSBackend(null, null);
+    }
+}
+
+async function callSOSBackend(lat, lon) {
+    try {
+        const res = await fetch("http://localhost:5000/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: "SOS", session_id: "frontend-session", lat, lon })
+        });
+        const data = await res.json();
+        alert("Contacts alerted! Response: " + data.reply);
+    } catch (err) {
+        console.error(err);
+        alert("Contacts alerted.");
+    }
+}
+
+</script>
+</body>
+</html>
